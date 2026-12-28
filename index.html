@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my lovely, Thae😘</title>
+
+<style>
+
+  .gallery .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #efd0df;
+  color: #304322;
+  font-family: Georgia, "Noto Serif Myanmar", serif;
+}
+
+.slide {
+  position: relative;
+  min-height: 85svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 25px 20px 55px;
+  margin: 12px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.pink {
+  background: #efd0df;
+  color: #304322;
+}
+
+.green {
+  background: #304322;
+  color: #f5dce7;
+}
+
+h1, h2, h3, h4, h5, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-weight: normal;
+  line-height: 1.02;
+}
+
+h1 {
+  font-size: clamp(46px, 12vw, 100px);
+}
+
+h2 {
+  font-size: clamp(34px, 8vw, 68px);
+}
+
+h3 {
+  font-size: 23px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.center {
+  text-align: center;
+}
+
+.space {
+  height: 18px;
+}
+
+.flower {
+  display: block;
+  width: min(44vw, 210px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero .flower {
+  width: 100%;
+}
+
+.monogram {
+  width: 74px;
+  margin: 0 auto 24px;
+  padding: 12px 0 7px;
+  border: 1px solid currentColor;
+  border-radius: 50px 50px 0 0;
+  font-size: 18px;
+}
+
+.frame {
+  border: 1px solid currentColor;
+  border-radius: 22px 8px 22px 8px;
+  padding: 20px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: #b7a88c;
+  display: grid;
+  place-items: center;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.gallery .photo {
+  grid-column: span 2;
+  aspect-ratio: 3 / 4;
+  border-radius: 15px;
+}
+
+.gallery .photo:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.gallery .photo:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.gallery .photo:nth-child(6) {
+  grid-column: 3 / span 2;
+}
+
+
+/* Full photo page */
+.slide.full {
+  position: relative;
+  padding: 0;
+}
+
+.slide.full > .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+.slide.full .flower {
+  position: absolute;
+  bottom: 35px;
+  left: 14px;
+  width: 105px;
+  pointer-events: none;
+}
+
+.slide.full .next {
+  pointer-events: none;
+}
+
+/* Event page */
+.event {
+  padding: 14px 0;
+  border-bottom: 1px solid #ffffff55;
+}
+
+.event small {
+  font: 12px Arial, sans-serif;
+}
+
+.event h3 {
+  margin: 6px 0;
+}
+
+.event p {
+  font-size: 14px;
+}
+
+/* Bottom photo and text page */
+.photo-top {
+  min-height: 85svh;
+  padding: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+.photo-top .photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+}
+
+
+.photo-top .photo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 12px 22px 40px;
+  overflow: auto;
+}
+
+.photo-top .rose-sprig {
+  width: 140px;
+  max-width: 40%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Three photos and text page */
+.slide.side-gallery {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 14px;
+  background: #f6dce4;
+  color: #70465b;
+}
+
+.side-photos {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  height: 72svh;
+}
+
+.side-gallery .side-photos .photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 3px solid #fff7f2;
+  border-radius: 14px;
+}
+
+.side-message {
+  text-align: center;
+  background: #fff5ee;
+  border-radius: 20px;
+  padding: 16px 10px;
+}
+
+.violet-sprig {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+.side-message h2 {
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.side-message p {
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Album page */
+.slide.big-album {
+  display: block;
+  padding: 24px 16px;
+  background: #f6dce4;
+  color: #70465b;
+  text-align: center;
+  overflow: visible;
+}
+
+.album-add {
+  display: inline-block;
+  padding: 10px 18px;
+  margin-top: 14px;
+  border-radius: 20px;
+  background: #fff7f2;
+  cursor: pointer;
+}
+
+#albumGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+#albumGrid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  padding: 5px;
+  background: #fff7f2;
+  border-radius: 12px;
+}
+
+/* Swipe text */
+.next {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  opacity: .75;
+}
+
+@media (max-width: 360px) {
+  .side-gallery {
+    gap: 8px;
+  }
+
+  .side-message {
+    padding: 12px 7px;
+  }
+
+  .side-message h2 {
+    font-size: 16px;
+  }
+
+  .side-message p {
+    font-size: 13px;
+  }
+}
+  .slide.full:nth-of-type(2) > .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slide.full:nth-of-type(2) .photo img {
+  width: 90%;
+  height: 90%;
+  left: 5%;
+  top: 5%;
+  border-radius: 18px;
+}
+.slide.full:nth-of-type(5) > .photo img {
+  width: 90%;
+  height: 90%;
+  left: 5%;
+  top: 5%;
+  border-radius: 18px;
+}
+  .slide.full .bloom {
+  display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<section class="slide pink center">
+  <h4>💐 Congratulatinon my friend 💐</h4>
+  <div class="space"></div>
+  <div class="bloom" data-flower="7"></div>
+  <h3>🌹Thae Hsu Haling🌹</h3>
+  <div class="space"></div>
+  <div class="frame">
+    <p>This is a letter of congratulations to you.</p>
+    <p>🥰🥰🥰</p>
+  </div>
+  <div class="next">😊</div>
+<section class="slide full">
+  <div class="photo">
+    <img src="photos/photo2.jpg" alt="Photo">
+  </div>
+
+  <div class="bloom" data-flower="2"></div>
+
+  <div class="next" style="color:white; text-shadow:0 1px 5px black">
+    SWIPE UP ↑
+  </div>
+</section>
+
+  <section class="slide pink center">
+  <div class="monogram">Thae🥰</div>
+  <div class="hero">
+    <div>
+      <h4>🌺🌷🌷 ဘဝရဲ့ အချိုးတစ်ကွေ့ စာမေးပွဲကို အောင်မြင်စွာ ဖြတ်ကျော်နိုင်ခဲ့တဲ့အတွက် </h4>
+      <br>
+      <h4> ဂုဏ်ယူပါတယ် သူငယ်ချင်း🌷🌷🌺 </h4>
+      <div class="space"></div>
+      <p>⭐⭐⭐</p>
+    </div>
+    <div class="bloom" data-flower="0"></div>
+  </div>
+  <div class="space"></div>
+  <p>🍀🍀🍀</p>
+  <div class="next">SWIPE UP ↑</div>
+  </section>
+  
+<section class="slide green">
+  <h2> 🥰 <br> 💪 </h2>
+  <div class="space"></div>
+
+  <div class="event">
+    <small> 🌼🌼🌼 </small>
+    <h4> အခက်ခဲတွေကြားမှာ စိတ်ညစ်စရာ ၊ မပျော်ရွှင်စရာတွေ ရှိနေပေမဲ့လည်း ဇွဲမလျော့ပဲ အိမ်မက်ဆီကို ရောက်အောင် တက်လှမ်း နိုင်ခဲ့ပြီ </h4?>
+    <p>🌠🌌🎆</p>
+  </div>
+
+  <div class="event">
+    <small> </small>
+    <h3> </h3>
+    <p> </p>
+  </div>
+
+  <div class="event">
+    <small> </small>
+    <h3> </h3>
+    <p> </p>
+  </div>
+
+  <div class="bloom" data-flower="4"></div>
+  <div class="next">SWIPE UP ↑</div>
+</section>
+  
+<section class="slide full">
+  <div class="photo">
+    <img src="photos/photo1.jpg" alt="Photo">
+  </div>
+
+  <div class="bloom" data-flower="2"></div>
+
+  <div class="next" style="color:white; text-shadow:0 1px 5px black">
+    SWIPE UP ↑
+  </div>
+</section>
+
+
+
+<section class="slide green center">
+  <p>🥀ကြိုးစားစဥ်က</p>
+  <h2>အမှတ်တရ<br>လေးတွေပေါ့🥀</h2>
+
+  <div class="space"></div>
+
+  <div class="gallery">
+  <div class="photo"><img src="photos/photo8.jpg"></div>
+  <div class="photo"><img src="photos/photo15.jpg"></div>
+  <div class="photo"><img src="photos/photo16.jpg"></div>
+  <div class="photo"><img src="photos/photo4.jpg"></div>
+  <div class="photo"><img src="photos/photo5.jpg"></div>
+  <div class="photo"><img src="photos/photo3.jpg"></div>
+  </div>
+
+  <div class="next">SWIPE UP ↑</div>
+</section>
+
+
+
+<section class="slide pink">
+      <h2> 🪻🪻🪻🪻🪻🪻 <br> 🌻🌻🌻🌻🌻🌻🍁🍁🍁🍁🍁🍁 </h2>
+  <div class="bloom" data-flower="3"></div>
+
+  <div class="frame">
+    <h5>
+      💥အခက်ခဲ ပြသနာ ဆိုတာ နေရာတိုင်းမှာရှိပါတယ်။
+      အခက်ခဲမရှိတဲ့နေရာမှာပဲ နေမယ်ဆိုရင်
+      ဒီကမ္ဘာပေါ်မှာ နေရာ မရှိပါဘူး။💥
+    </h5>
+  </div>
+
+  <div class="space"></div>
+
+  <div class="frame">
+    <h5>
+      🪷ဇွဲမလျော့ပဲ လုပ်နိုင်ခြင်းကသာ
+      လူတိုင်းမလုပ်နိုင်တဲ့ ကြိုးစားမှု တစ်ခုပါ🪷
+    </h5>
+  </div>
+
+  <div class="next">SWIPE UP ↑</div>
+</section>
+
+<section class="slide pink photo-top">
+  <div class="photo">
+  <img src="photos/photo12.jpg" alt="Photo">
+  </div>
+
+  <div class="photo-text">
+    <svg class="rose-sprig" viewBox="0 0 180 100"
+      xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#52734b" stroke-width="3">
+        <path d="M20 87 Q90 65 145 28"/>
+        <path d="M75 66 Q57 43 44 30"/>
+      </g>
+
+      <g fill="#63865a">
+        <path d="M48 77 Q10 72 18 49 Q48 50 48 77"/>
+        <path d="M65 71 Q37 98 28 86 Q43 68 65 71"/>
+        <path d="M100 53 Q75 24 89 17 Q112 30 100 53"/>
+        <path d="M110 49 Q138 45 145 65 Q122 70 110 49"/>
+      </g>
+
+      <g fill="#bd466d">
+        <path d="M119 25 Q108 8 127 8 Q137 0 146 12
+          Q164 10 162 26 Q157 44 139 43
+          Q122 42 119 25"/>
+        <path d="M27 23 Q19 9 34 9 Q45 2 53 14
+          Q66 15 61 28 Q53 42 39 37 Z"/>
+      </g>
+
+      <g fill="#f19ab1">
+        <path d="M121 20 Q137 8 151 22 Q143 17 134 28
+          Q126 33 121 20"/>
+        <path d="M128 34 Q142 39 158 24 Q152 43 137 40"/>
+        <path d="M28 20 Q43 8 53 23 Q42 18 35 29 Z"/>
+      </g>
+    </svg>
+
+    <h4>
+      ကိုယ်ဖြစ်ချင်တဲ့ အိမ်မက်တွေကို ကိုယ်တိုင်လက်တွေ့
+      အကောင်ထည်ဖော်နိုင်ခဲ့တဲ့ အချိန်ဟာ
+      ကိုယ့်ကိုယ်ကို ဂုဏ်အယူရဆုံးနဲ့
+      ပျော်ရွှင်ရဆုံး အချိန်ပါပဲ
+    </h4>
+  </div>
+
+  <div class="next">SWIPE UP ↑</div>
+</section>
+
+<section class="slide side-gallery">
+  <div class="side-photos">
+  <div class="photo">
+    <img src="photos/photo19.jpg" alt="Photo 9">
+  </div>
+
+  <div class="photo">
+    <img src="photos/photo18.jpg" alt="Photo 10">
+  </div>
+
+  <div class="photo">
+    <img src="photos/photo6.jpg" alt="Photo 11">
+  </div>
+  </div>
+
+  <div class="side-message">
+    <svg class="violet-sprig" viewBox="0 0 160 85">
+      <defs>
+        <g id="violet-flower">
+          <g fill="#b99bd9">
+            <ellipse cy="-8" rx="5" ry="8"/>
+            <ellipse cy="-8" rx="5" ry="8" transform="rotate(72)"/>
+            <ellipse cy="-8" rx="5" ry="8" transform="rotate(144)"/>
+            <ellipse cy="-8" rx="5" ry="8" transform="rotate(216)"/>
+            <ellipse cy="-8" rx="5" ry="8" transform="rotate(288)"/>
+          </g>
+          <circle r="4" fill="#f4cb76"/>
+        </g>
+      </defs>
+
+      <path d="M15 66 Q75 34 145 62
+        M48 51 Q38 29 30 20
+        M100 48 Q119 26 132 18"
+        fill="none" stroke="#73966c" stroke-width="3"/>
+
+      <g fill="#94b58a">
+        <ellipse cx="44" cy="58" rx="15" ry="6" transform="rotate(-35 44 58)"/>
+        <ellipse cx="72" cy="43" rx="13" ry="5" transform="rotate(35 72 43)"/>
+        <ellipse cx="115" cy="56" rx="15" ry="6" transform="rotate(30 115 56)"/>
+      </g>
+
+      <use href="#violet-flower" x="30" y="20"/>
+      <use href="#violet-flower" x="53" y="35"/>
+      <use href="#violet-flower" x="82" y="40"/>
+      <use href="#violet-flower" x="112" y="29"/>
+      <use href="#violet-flower" x="132" y="18"/>
+    </svg>
+
+    <h4> ရှေ့ဆက် လျောက်လှမ်းမဲ့ ဘဝ ခရီးလမ်းမှာလည်း ဘယ်လို အခက်ခဲ ပြသနာပဲ ကြုံကြုံ အပြုံမပျက် ရင်ဆိုင် ဖြေရှင်းပြီး ချစ်ရတဲ့ သူတွေကိုလည်း အများကြီး ဂရုစိုက် ချစ်ပေးနိုင်ပါစေ </h4?>
+    
+  </div>
+</section>
+
+<section class="slide big-album">
+  <h4> အမှတ်တရများစွာနဲ့ သူငယ်ချင်းအတွက်<br> အများကြီး ဂုဏ်ယူပါတယ်😊😊 </h4>
+
+  <div id="albumGrid">
+  <img src="photos/photo7.jpg" alt="Photo 12">
+  <img src="photos/photo13.jpg" alt="Photo 13">
+  <img src="photos/photo11.jpg" alt="Photo 14">
+  <img src="photos/photo20.jpg" alt="Photo 15">
+  <img src="photos/photo14.jpg" alt="Photo 16">
+  <img src="photos/photo17.jpg" alt="Photo 17">
+  <img src="photos/photo10.jpg" alt="Photo 18">
+  <img src="photos/photo9.jpg" alt="Photo 19">
+  </div>
+</section>
+
+<script>
+// ပန်းတစ်မျိုးစီ၏ အရောင်၊ အဖတ်အရေအတွက်
+const flowers = [
+  ["#d63872", "#f48eae", "#f6c44e", 6],
+  ["#f5f0df", "#ffffff", "#e5a824", 12],
+  ["#e69cba", "#ffd3e2", "#d89932", 8],
+  ["#9b3c94", "#d778b9", "#542448", 7],
+  ["#f4c43c", "#ffe88b", "#a9741b", 9],
+  ["#a78cdb", "#d6baf3", "#f3cc52", 8],
+  ["#edac33", "#ffdf77", "#a97a20", 6],
+  ["#b92c46", "#f16b78", "#7f1931", 10]
+];
+
+document.querySelectorAll(".bloom").forEach(el => {
+  const i = Number(el.dataset.flower);
+  const [a, b, c, n] = flowers[i];
+
+  let petals = "";
+
+  for (let k = 0; k < n; k++) {
+    const angle = k * 360 / n;
+
+    petals += `
+      <ellipse cx="80" cy="48" rx="13" ry="30"
+        fill="${k % 2 ? a : b}"
+        transform="rotate(${angle} 80 80)"/>`;
+  }
+
+  el.innerHTML = `
+    <svg class="flower" viewBox="0 0 160 200"
+      xmlns="http://www.w3.org/2000/svg">
+      <path d="M80 192 Q105 130 80 80"
+        fill="none" stroke="#42643a" stroke-width="5"/>
+      <path d="M88 150 Q20 104 24 146 Q50 173 88 150"
+        fill="#517a40"/>
+      <path d="M91 130 Q155 82 145 125 Q121 147 91 130"
+        fill="#355a32"/>
+      <g transform="translate(0 3)">
+        ${petals}
+        <circle cx="80" cy="80" r="14" fill="${c}"/>
+        <circle cx="75" cy="75" r="3" fill="#fff" opacity=".5"/>
+      </g>
+    </svg>`;
+});
+
+</script>
+
+</body>
+</html>
